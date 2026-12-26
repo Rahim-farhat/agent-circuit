@@ -1,0 +1,181 @@
+#welcome {
+  width: min(1010px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 20px 24px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 10px 50px #000c;
+}
+#welcome[open] {
+  display: flex;
+  flex-direction: column;
+}
+#welcome::backdrop {
+  background: #04100bc7;
+}
+#welcome h2 {
+  font-size: 28px;
+  font-weight: 400;
+}
+#welcome > p {
+  max-width: 64ch;
+  margin: 8px 0 14px;
+}
+#welcome .map {
+  min-height: 0;
+  padding-bottom: 2px;
+  overflow-y: auto;
+}
+
+/* The tree. On small screens it grows downward, every level a bit further to the right. */
+#welcome ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#welcome .root,
+#welcome .tree b {
+  display: block;
+  width: max-content;
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 800;
+}
+#welcome .root {
+  background: #effaf4;
+  color: #14302a;
+}
+#welcome .tree b {
+  background: var(--c);
+  color: #14241e;
+}
+#welcome li {
+  --line: #58a88a;
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+#welcome .tree {
+  padding-left: 14px;
+}
+#welcome .tree > li {
+  padding-top: 10px;
+}
+#welcome .tree ul {
+  padding-left: 14px;
+}
+#welcome .tree ul li {
+  --line: var(--c);
+  padding-top: 6px;
+}
+/* From the parent down to this item, and across to it. */
+#welcome li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 15px;
+  border: solid var(--line);
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 7px;
+}
+#welcome .tree > li::before {
+  height: 24px;
+}
+/* On to the next item. */
+#welcome li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+#welcome .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+#welcome .row button {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  background: var(--soft);
+}
+#welcome .row .next {
+  background: #ffc93c;
+  color: #1f2747;
+}
+
+/* On wide screens the groups hang side by side under the root. */
+@media (min-width: 860px) {
+  #welcome .root {
+    position: relative;
+    margin: 0 auto 16px;
+  }
+  #welcome .root::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 1px);
+    top: 100%;
+    width: 2px;
+    height: 16px;
+    background: #58a88a;
+  }
+  #welcome .tree {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 0;
+  }
+  #welcome .tree > li {
+    padding: 16px 0 0;
+  }
+  #welcome .tree > li > b {
+    margin: 0 auto;
+  }
+  #welcome .tree > li::before {
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 16px;
+    border: 0;
+    border-radius: 0;
+    background: var(--line);
+  }
+  #welcome .tree > li::after,
+  #welcome .tree > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    width: auto;
+    height: 2px;
+    background: var(--line);
+  }
+  #welcome .tree > li:first-child::after {
+    left: calc(50% - 1px);
+  }
+  #welcome .tree > li:last-child::after {
+    right: calc(50% - 1px);
+  }
+}
+@media (min-width: 860px) and (max-width: 1039px) {
+  #welcome {
+    padding: 18px 16px;
+  }
+  #welcome .tree b {
+    padding: 3px 8px;
+    font-size: 14px;
+  }
+  #welcome .tree li li {
+    font-size: 13.5px;
+  }
+}

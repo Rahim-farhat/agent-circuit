@@ -1,0 +1,72 @@
+#tour {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--ink);
+}
+#tour::backdrop {
+  background: none;
+}
+/* The shadow darkens everything except the highlighted part. */
+#tour .spot {
+  position: absolute;
+  border-radius: 6px;
+  outline: 3px solid #ffc93c;
+  outline-offset: -3px;
+  box-shadow: 0 0 0 200vmax #04100bc7;
+  transition: all 0.3s;
+}
+#tour .card {
+  position: absolute;
+  width: min(320px, calc(100% - 16px));
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 40px #000a;
+}
+#tour .count {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mute);
+}
+#tour h2 {
+  margin: 4px 0 6px;
+  font-size: 24px;
+  font-weight: 400;
+}
+#tour h2 + p {
+  margin: 0;
+}
+#tour .row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+#tour .row button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  background: var(--soft);
+}
+#tour .row .next {
+  background: #ffc93c;
+  color: #1f2747;
+}
+#help {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #23614a;
+  font-weight: 800;
+}

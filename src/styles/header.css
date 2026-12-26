@@ -1,0 +1,57 @@
+#top {
+  grid-area: top;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 6px 14px;
+  background: #0f3d2c;
+  color: #fff;
+}
+#top h1 {
+  font-size: 26px;
+  font-weight: 400;
+  margin-right: auto;
+}
+.sw {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.seg {
+  display: flex;
+  background: #1f2747;
+  border-radius: 10px;
+  padding: 3px;
+}
+.seg button {
+  min-height: 34px;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 15px;
+  color: #fff;
+}
+#top .seg {
+  background: #23614a;
+}
+.seg button[aria-pressed='true'] {
+  background: #fff;
+  color: #1f2747;
+  font-weight: 800;
+}
+#msg {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 700;
+}
+@media (max-width: 639px) {
+  #top h1 {
+    font-size: 21px;
+  }
+  #top {
+    padding: 6px 12px;
+  }
+}

@@ -1,0 +1,92 @@
+#bar {
+  grid-area: bar;
+  padding: 8px 14px 12px;
+  display: grid;
+  gap: 8px;
+}
+#bar form {
+  display: flex;
+  gap: 8px;
+}
+#q {
+  flex: 1;
+  height: 48px;
+  padding: 0 12px;
+  background: #fff;
+  color: #1f2747;
+  border-radius: 12px;
+}
+#go:hover {
+  background: #ffd663;
+}
+#go {
+  height: 48px;
+  padding: 0 20px;
+  background: #ffc93c;
+  color: #1f2747;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #c98f00;
+  font-family: var(--px);
+  font-size: 21px;
+  flex: none;
+}
+#ex {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#ex button:hover {
+  background: #fff4;
+}
+#ex button {
+  flex: none;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 14px;
+  background: #fff2;
+  border-radius: 18px;
+}
+#ask {
+  display: flex;
+  gap: 10px;
+}
+#ask button {
+  flex: 1;
+  min-height: 50px;
+  border-radius: 12px;
+  font-family: var(--px);
+  font-size: 20px;
+  background: #0b7a5c;
+  color: #fff;
+  box-shadow: 0 4px 0 #075640;
+}
+#ask button:last-child {
+  background: #c9253b;
+  box-shadow: 0 4px 0 #8b1526;
+}
+#ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+}
+#ctl .plain {
+  min-height: 36px;
+  padding: 0 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 10px;
+}
+#err {
+  margin: 0;
+  color: #ffb0b7;
+  font-weight: 700;
+  font-size: 15px;
+}
